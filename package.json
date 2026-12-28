@@ -1,0 +1,13 @@
+{
+  "name": "launchcheck",
+  "private": true,
+  "type": "module",
+  "description": "White-label website launch and SEO audit PDF generator",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "serve": "python3 -m http.server 4173"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}
