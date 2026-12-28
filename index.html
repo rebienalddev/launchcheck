@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LaunchCheck — White-Label Website Launch &amp; SEO Audit</title>
+  <meta name="description" content="Audit a launch page, score SEO and social readiness, and export a white-label PDF report for clients.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-size='22' font-family='Arial' fill='white'%3ELC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header no-print">
+      <a class="brand" href="./">
+        <span class="mark" aria-hidden="true">LC</span>
+        <span>
+          <strong>LaunchCheck</strong>
+          <small>Launch &amp; SEO audit reports</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button type="button" class="ghost-btn" id="print-btn" disabled>Print / Save PDF</button>
+        <button type="button" class="ghost-btn" id="pro-open-btn">Unlock Pro</button>
+        <button type="button" class="primary-btn" id="upgrade-btn">Get Pro</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero no-print">
+        <p class="eyebrow">For freelance developers and agencies</p>
+        <h1>Ship a client-ready launch audit in minutes.</h1>
+        <p class="lede">Scan a live URL or paste HTML, review a 0–100 launch readiness score, and export a branded PDF your client can act on.</p>
+      </section>
+
+      <section class="workspace no-print">
+        <div class="panel input-panel">
+          <div class="tabs" role="tablist" aria-label="Audit input mode">
+            <button type="button" class="tab is-active" id="tab-url" role="tab" aria-selected="true" aria-controls="panel-url">Live URL Scan</button>
+            <button type="button" class="tab" id="tab-html" role="tab" aria-selected="false" aria-controls="panel-html">Paste HTML Source</button>
+          </div>
+
+          <div id="panel-url" class="tab-panel" role="tabpanel">
+            <label for="url-input">Website URL</label>
+            <div class="url-row">
+              <input id="url-input" type="text" inputmode="url" autocomplete="url" placeholder="https://client-site.com">
+              <button type="button" class="primary-btn" id="scan-btn">Scan URL</button>
+            </div>
+            <div class="helper-row">
+              <p>Missing https:// is added automatically. If a host blocks proxies, switch to Paste HTML.</p>
+              <button type="button" class="ghost-btn" id="sample-btn">Load Sample Audit</button>
+            </div>
+          </div>
+
+          <div id="panel-html" class="tab-panel" role="tabpanel" hidden>
+            <label for="html-url-input">Target URL <span>(optional, used for HTTPS and canonical checks)</span></label>
+            <input id="html-url-input" type="text" inputmode="url" placeholder="https://staging.client-site.com">
+            <label for="html-input">HTML source</label>
+            <textarea id="html-input" rows="12" placeholder="Paste the full page HTML here for offline, localhost, or CORS-blocked audits."></textarea>
+            <button type="button" class="primary-btn" id="analyze-html-btn">Analyze HTML</button>
+          </div>
+
+          <div id="status-banner" class="status-banner" hidden></div>
+        </div>
+
+        <aside class="panel side-panel">
+          <h2>Pro workspace</h2>
+          <p class="muted">Unlock white-label branding, saved history, and JSON import/export with a one-time license.</p>
+          <ul class="feature-list">
+            <li>Custom logo, agency name, and accent color</li>
+            <li>Client name and executive summary on the PDF</li>
+            <li>Remove the LaunchCheck footer</li>
+            <li>Saved audits in this browser</li>
+          </ul>
+          <button type="button" class="primary-btn full" id="side-upgrade-btn">Unlock Pro</button>
+          <div id="branding-panel" hidden>
+            <label for="logo-input">Agency logo</label>
+            <input id="logo-input" type="file" accept="image/*">
+            <button type="button" class="text-btn" id="logo-clear-btn">Remove logo</button>
+
+            <label for="agency-name">Agency name</label>
+            <input id="agency-name" type="text" placeholder="Northline Studio">
+
+            <label for="agency-website">Agency website</label>
+            <input id="agency-website" type="url" placeholder="https://agency.com">
+
+            <label for="agency-email">Contact email</label>
+            <input id="agency-email" type="email" placeholder="hello@agency.com">
+
+            <label for="accent-color">Brand accent</label>
+            <input id="accent-color" type="color" value="#0f766e">
+
+            <label for="client-name">Client name</label>
+            <input id="client-name" type="text" placeholder="Acme Advisory">
+
+            <label for="exec-summary">Executive summary / next steps</label>
+            <textarea id="exec-summary" rows="4" placeholder="Priority fixes before Friday’s launch window."></textarea>
+
+            <div class="stack-actions">
+              <button type="button" class="primary-btn" id="save-audit-btn" disabled>Save audit</button>
+              <button type="button" class="ghost-btn" id="export-btn" disabled>Export JSON</button>
+              <label class="ghost-btn file-btn">Import JSON
+                <input id="import-input" type="file" accept="application/json">
+              </label>
+            </div>
+
+            <h3>Saved audits</h3>
+            <p id="history-empty" class="muted">No saved audits yet.</p>
+            <ul id="history-list" class="history-list"></ul>
+          </div>
+        </aside>
+      </section>
+
+      <section id="report" class="report" hidden></section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <p>LaunchCheck · Support: <a id="support-email" href="mailto:rebienaldev@gmail.com">rebienaldev@gmail.com</a></p>
+      <p>© <span id="year">2026</span> LaunchCheck</p>
+    </footer>
+  </div>
+
+  <div id="pro-modal" class="modal-backdrop no-print" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pro-title">
+      <button type="button" class="icon-btn" id="pro-close-btn" aria-label="Close">×</button>
+      <p class="eyebrow">One-time license</p>
+      <h2 id="pro-title">Unlock LaunchCheck Pro</h2>
+      <p id="price-copy" class="price">$19 / ₱999 one-time</p>
+      <p class="muted">White-label PDF reports, saved history, and JSON export. After purchase, paste the Gumroad license key below.</p>
+      <a id="buy-link" class="primary-btn full" href="#" target="_blank" rel="noopener noreferrer" hidden>Buy on Gumroad</a>
+      <label for="license-input">License key</label>
+      <input id="license-input" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <button type="button" class="primary-btn full" id="verify-btn">Verify license</button>
+      <div id="license-status" class="status-banner" hidden></div>
+      <p class="fine-print">Need help? Email <a href="mailto:rebienaldev@gmail.com">rebienaldev@gmail.com</a>.</p>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
