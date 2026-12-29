@@ -6,7 +6,7 @@
  * encoded target URL is appended.
  */
 export const LAUNCHCHECK_CONFIG = {
-  GUMROAD_PRODUCT_URL: "https://rebienal.gumroad.com/l/launchcheck",
+  GUMROAD_PRODUCT_URL: "https://gumroad.com/l/pbtjzs",
   GUMROAD_PRODUCT_ID: "c2qeUG7FrhEOcvK4mC3Cew==",
   PROXY_URL: "",
   SUPPORT_EMAIL: "rebienaldev@gmail.com",
